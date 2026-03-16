@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>ส่งข้อมูล</h2>
+
+<form id="form">
+<input type="text" id="name" placeholder="ชื่อ"><br><br>
+<input type="text" id="message" placeholder="ข้อความ"><br><br>
+<button type="submit">ส่ง</button>
+</form>
+
+<script>
+
+document.getElementById("form").onsubmit = function(e){
+e.preventDefault()
+
+const name = document.getElementById("name").value
+const message = document.getElementById("message").value
+
+fetch("https://api.github.com/repos/HighColdd/Student-Scores/issues",{
+method:"POST",
+headers:{
+"Authorization":"token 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",
+"Accept":"application/vnd.github+json"
+},
+body:JSON.stringify({
+title:"ข้อมูลจากเว็บ",
+body:"ชื่อ: "+name+"\nข้อความ: "+message
+})
+})
+
+}
+
+</script>
+
+</body>
+</html>
